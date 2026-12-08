@@ -13,6 +13,8 @@
 
     const ConversaAI = global.ConversaAI = global.ConversaAI || {};
 
+    const t = ConversaAI.I18n.t;
+
     /** Safe get element helper */
     function $(id) { return document.getElementById(id); }
 
@@ -26,7 +28,7 @@
             baseline: { cls: 'baseline', label: 'Baseline' }
         };
         const s = MAP[status] || MAP.baseline;
-        return `<span class="status-badge status-badge--${s.cls}">${s.label}</span>`;
+        return `<span class="status-badge status-badge--${s.cls}">${t(s.label)}</span>`;
     }
 
     /* ----------------------------------------------------------------
@@ -39,7 +41,7 @@
             'es+pt': { flag: '🌐',  label: 'ES + PT',    cls: 'blue' }
         };
         const l = MAP[lang] || MAP['es+pt'];
-        return `<span class="badge badge--${l.cls}">${l.flag} ${l.label}</span>`;
+        return `<span class="badge badge--${l.cls}">${t(`${l.flag} ${l.label}`)}</span>`;
     }
 
     /* ----------------------------------------------------------------
@@ -75,7 +77,7 @@
             <tr>
                 <td>
                     <strong style="color:var(--text-primary)">${m.name}</strong>
-                    <br><small style="color:var(--text-muted)">${m.useCase}</small>
+                    <br><small style="color:var(--text-muted)">${t(m.useCase)}</small>
                 </td>
                 <td><code>${m.architecture}</code></td>
                 <td>${_langBadge(m.lang)}</td>
@@ -84,7 +86,7 @@
                 <td>${_accBar(m.f1Score, c.f1)}</td>
                 <td>
                     <span style="color:var(--text-primary);font-weight:700">${m.latencyMs}ms</span>
-                    <br><small style="color:var(--text-muted)">${m.trainingSamples.toLocaleString()} samples</small>
+                    <br><small style="color:var(--text-muted)">${m.trainingSamples.toLocaleString()} ${ConversaAI.I18n.lang === "en" ? "samples" : "muestras"}</small>
                 </td>
                 <td>${_statusBadge(m.status)}</td>
             </tr>`;
@@ -112,11 +114,11 @@
                 <i class="fa-solid ${rec.icon || iconMap[rec.priority]}"></i>
             </div>
             <div class="rec-item__body">
-                <p class="rec-item__title">${rec.title}</p>
-                <p class="rec-item__action">${rec.action}</p>
+                <p class="rec-item__title">${t(rec.title)}</p>
+                <p class="rec-item__action">${t(rec.action)}</p>
             </div>
             <span class="rec-priority-badge rec-priority-badge--${rec.priority}">
-                ${rec.priority.toUpperCase()}
+                ${t(rec.priority.toUpperCase())}
             </span>
         </div>`).join('');
     }
@@ -134,24 +136,24 @@
             <code class="config-card__repo">${m.repo}</code>
             <div class="config-card__meta">
                 <div class="config-card__meta-item">
-                    <span class="config-card__meta-key">Arquitectura</span>
+                    <span class="config-card__meta-key">${t('Arquitectura')}</span>
                     <span class="config-card__meta-val">${m.architecture.split(' ')[0]}</span>
                 </div>
                 <div class="config-card__meta-item">
-                    <span class="config-card__meta-key">Idioma</span>
+                    <span class="config-card__meta-key">${t('Idioma')}</span>
                     <span class="config-card__meta-val">${m.lang.toUpperCase()}</span>
                 </div>
                 <div class="config-card__meta-item">
-                    <span class="config-card__meta-key">Precisión</span>
+                    <span class="config-card__meta-key">${t('Precisión')}</span>
                     <span class="config-card__meta-val" style="color:var(--emerald)">${m.accuracy}%</span>
                 </div>
                 <div class="config-card__meta-item">
-                    <span class="config-card__meta-key">Latencia</span>
+                    <span class="config-card__meta-key">${t('Latencia')}</span>
                     <span class="config-card__meta-val">${m.latencyMs}ms</span>
                 </div>
                 <div class="config-card__meta-item">
-                    <span class="config-card__meta-key">Estado</span>
-                    <span class="config-card__meta-val">${m.status}</span>
+                    <span class="config-card__meta-key">${t('Estado')}</span>
+                    <span class="config-card__meta-val">${t({active: "En Producción", testing: "En Pruebas", baseline: "Baseline"}[m.status] || m.status)}</span>
                 </div>
             </div>
         </div>`).join('');
@@ -167,7 +169,7 @@
         const msgEl   = $('toastMessage');
         if (!toast || !msgEl) return;
 
-        msgEl.textContent = message;
+        msgEl.textContent = t(message);
         toast.hidden = false;
         toast.classList.remove('toast--out');
 
@@ -213,7 +215,7 @@
         const badge = $('sentimentLangBadge');
         if (!badge) return;
         const MAP = { all: 'Todos', es: '🇪🇸 ES', pt: '🇧🇷 PT' };
-        badge.textContent = MAP[lang] || 'Todos';
+        badge.textContent = t(MAP[lang] || 'Todos');
     }
 
     /* ----------------------------------------------------------------
@@ -249,9 +251,10 @@
     }
 
     function _exportRecsCsv(recs) {
-        const header = 'Prioridad,Título,Acción';
+        const header = t('Prioridad,Título,Acción');
+        const quote = value => '"' + String(value).replace(/"/g, '""') + '"';
         const rows = recs.map(r =>
-            `"${r.priority.toUpperCase()}","${r.title}","${r.action}"`
+            [t(r.priority.toUpperCase()), t(r.title), t(r.action)].map(quote).join(",")
         );
         const csv = [header, ...rows].join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });

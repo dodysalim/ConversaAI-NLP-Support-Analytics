@@ -27,7 +27,7 @@
         for (let i = n; i >= 0; i--) {
             const d = new Date();
             d.setDate(d.getDate() - i);
-            dates.push(d.toLocaleDateString('es-ES', { month: 'short', day: 'numeric' }));
+            dates.push(d.toLocaleDateString(ConversaAI.I18n.lang === 'en' ? 'en-US' : 'es-ES', { month: 'short', day: 'numeric' }));
         }
         return dates;
     }

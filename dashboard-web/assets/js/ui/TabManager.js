@@ -65,7 +65,7 @@
 
             // Update breadcrumb
             const bc = document.getElementById('breadcrumbPage');
-            if (bc) bc.textContent = meta.label;
+            if (bc) bc.textContent = ConversaAI.I18n.t(meta.label);
 
             // Notify other modules
             ConversaAI.EventBus.emit('tab:changed', { tabId, prev, label: meta.label });

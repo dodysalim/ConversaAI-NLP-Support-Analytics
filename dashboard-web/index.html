@@ -141,6 +141,14 @@
                 <div class="page-hero__content">
                     <h1 class="page-hero__title" id="pageTitle">Análisis de Modelos NLP</h1>
                     <p class="page-hero__sub">Pipeline de sentimiento, intención y predicción de churn — Español &amp; Portugués</p>
+                    <p class="page-hero__sub">Vista de demostración: las métricas y recomendaciones son ilustrativas, no resultados operativos en tiempo real.</p>
+                    <div class="topbar__filter" style="display:inline-flex; margin-top:0.75rem; flex-wrap:wrap">
+                        <label for="uiLanguage" class="page-hero__sub">Idioma de interfaz / Interface language</label>
+                        <select class="filter-select" id="uiLanguage">
+                            <option value="es">Español</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="page-hero__badges">
                     <span class="hero-badge hero-badge--green">
@@ -202,7 +210,7 @@
                                 <p class="kpi-card__label">Detección Frustración</p>
                                 <p class="kpi-card__value" id="kpi-val-frustration">23%</p>
                                 <p class="kpi-card__delta kpi-card__delta--warn">
-                                    <i class="fa-solid fa-triangle-exclamation"></i> Datasets reales
+                                    <i class="fa-solid fa-triangle-exclamation"></i> Datos de demostración
                                 </p>
                             </div>
                         </article>
@@ -484,6 +492,7 @@
         4. UI modules (depend on Charts + DataService)
         5. App (Facade: depends on all above)
     -->
+    <script src="assets/js/core/I18n.js"></script>
     <script src="assets/js/core/EventBus.js"></script>
     <script src="assets/js/core/ModelRegistry.js"></script>
     <script src="assets/js/core/DataService.js"></script>

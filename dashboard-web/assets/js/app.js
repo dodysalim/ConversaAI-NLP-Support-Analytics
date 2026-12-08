@@ -167,10 +167,10 @@
         select.addEventListener('change', () => {
             const lang = select.value;
             ds.setLang(lang);
-            // Re-render models tab even if already visited
-            if (TabManager.getCurrent() === 'models') {
-                renderModelsCharts(lang);
-            }
+            // Invalidate filtered views, including tabs that are currently hidden.
+            _rendered.models = false;
+            _rendered.frustration = false;
+            if (TabManager.getCurrent() !== 'overview') refreshCurrentTab(lang);
         });
     }
 
@@ -183,7 +183,8 @@
         if (TabManager.getCurrent() === 'overview') {
             renderOverviewCharts(lang);
         }
-        UIController.showToast(`Filtro aplicado: ${lang === 'all' ? 'Todos los idiomas' : lang.toUpperCase()}`);
+        const t = global.ConversaAI.I18n.t;
+        UIController.showToast(`${t('Filtro aplicado:')} ${lang === 'all' ? t('Todos los idiomas') : lang.toUpperCase()}`);
     });
 
     // When tab changes → lazy-render that tab
@@ -211,6 +212,7 @@
        ---------------------------------------------------------------- */
     const DashboardApp = {
         init() {
+            global.ConversaAI.I18n.init();
             applyChartDefaults();
 
             // Initialize subsystems in dependency order

@@ -1,0 +1,34 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+const dir= require('node:path').join(__dirname,'../assets/js/');
+function boot(lang) {
+ const nodes={};
+ const get=id=>nodes[id]??=( {innerHTML:'',textContent:'',classList:{add(){},remove(){},toggle(){}},addEventListener(){},setAttribute(){}} );
+ const document={getElementById:get,querySelectorAll:()=>[],createTreeWalker:()=>({nextNode:()=>null}),body:{querySelectorAll:()=>[]},documentElement:{},title:'ConversaAI — Dashboard de Análisis NLP'};
+ const ctx=vm.createContext({window:{location:{search:'?ui='+lang}},URLSearchParams,URL,document,NodeFilter:{SHOW_TEXT:4},console,setTimeout,clearTimeout});
+ for(const p of ['core/I18n.js','core/EventBus.js','core/ModelRegistry.js','core/DataService.js','filters/FilterStrategy.js','charts/ChartFactory.js','ui/TabManager.js','ui/UIController.js'])vm.runInContext(fs.readFileSync(dir+p,'utf8'),ctx);
+ const C=ctx.window.ConversaAI,t=C.I18n.t,ds=C.DataService.getInstance();
+ C.I18n.init();
+ assert.equal(document.documentElement.lang,lang);
+ assert.equal(t('Resumen General'),lang==='en'?'Overview':'Resumen General');
+ assert.equal(t('es+pt'),'es+pt');
+ assert.equal(t(42),42);
+ C.ChartFactory.register('doughnut',()=>({render:(_,config)=>config}));
+ const chart=C.ChartFactory.create('doughnut','chart',C.ChartFactory.buildSentimentConfig(ds.getSentimentDist('all')));
+ assert.equal(chart.labels[0],lang==='en'?'Positive':'Positivo');
+ assert.equal(chart.datasets[0].data.reduce((a,b)=>a+b),100);
+ const models=ds.getModels();
+ C.UIController.renderModelsTable(models);
+ assert.match(get('modelsTableBody').innerHTML,lang==='en'?/Spanish sentiment analysis/:/Análisis de sentimiento en Español/);
+ const filtered=C.FilterContext(C.FilterStrategies.Language).execute(models,{lang:'pt'});
+ assert.ok(filtered.every(m=>['pt','es+pt'].includes(m.lang)));
+ C.UIController.renderRecommendations(ds.getRecommendations());
+ assert.match(get('recList').innerHTML,lang==='en'?/Immediate action: proactive retention/:/Acción inmediata: retención proactiva/);
+ C.UIController.renderConfigCards(models);
+ assert.match(get('configGrid').innerHTML,lang==='en'?/Architecture/:/Arquitectura/);
+ C.TabManager.activateTab('models');
+ assert.equal(get('breadcrumbPage').textContent,lang==='en'?'Model Comparison':'Comparativa de Modelos');
+ C.UIController.updateSentimentBadge('all');
+ assert.equal(get('sentimentLangBadge').textContent,lang==='en'?'All':'Todos');
+ console.log('PASS',lang, 'translation, chart labels and totals, model filtering, recommendations, configuration, tabs and labels');
+}
+boot('es');boot('en');

@@ -66,7 +66,13 @@
                 console.error(`[ChartFactory] Unknown chart type: "${type}"`);
                 return null;
             }
-            return resolver().render(canvasId, config, existing);
+            const t = ConversaAI.I18n.t;
+            const localized = {
+                ...config,
+                labels: config.labels?.map(t),
+                datasets: config.datasets?.map(ds => ({ ...ds, label: t(ds.label) }))
+            };
+            return resolver().render(canvasId, localized, existing);
         },
 
         /** Expose palette for dataset construction */
