@@ -10,6 +10,10 @@
 <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch"> <img src="https://img.shields.io/badge/Transformers-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Transformers"> <img src="https://img.shields.io/badge/Hugging_Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face"> <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit"> <img src="https://img.shields.io/badge/Plotly-3F4F75?style=flat-square&logo=plotly&logoColor=white" alt="Plotly"> <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
 </p>
 
+<p align="center"><a href="https://dodysalim.github.io/ConversaAI-NLP-Support-Analytics/?ui=en"><b>English dashboard</b></a> · <a href="https://dodysalim.github.io/ConversaAI-NLP-Support-Analytics/?ui=es"><b>Spanish dashboard</b></a></p>
+
+The GitHub Pages dashboard presents illustrative demo metrics and recommendations; the UI language selector is independent of Spanish/Portuguese data filtering. Run the localization checks with `node dashboard-web/tests/i18n.test.cjs`.
+
 <p align="center"><a href="https://dodysalim.github.io/"><b>🌐 Portfolio</b></a> · <a href="https://rosela-conversaai-dashboard.hf.space"><b>🚀 Live demo (HF Space)</b></a> · <a href="https://nocountry.tech/showcase/simulacion-laboral-abril-2026/equipo-40-data-science"><b>🏆 No Country Showcase</b></a> · <a href="README.md"><b>🇪🇸 Versión en español</b></a></p>
 
 ---

@@ -183,6 +183,10 @@ Si los modelos fine-tuneados no están disponibles (sin GPU/local), el pipeline 
 
 ## 📊 Dashboards
 
+**Dashboard estático bilingüe (GitHub Pages):** [Español](https://dodysalim.github.io/ConversaAI-NLP-Support-Analytics/?ui=es) · [English](https://dodysalim.github.io/ConversaAI-NLP-Support-Analytics/?ui=en). Las métricas y recomendaciones de esta vista son ilustrativas. El selector de interfaz es independiente del filtro de datos ES/PT.
+
+Prueba de localización: `node dashboard-web/tests/i18n.test.cjs`.
+
 ### Dashboard Streamlit (HuggingFace Space)
 
 El dashboard Streamlit está deployado en HuggingFace Spaces:
